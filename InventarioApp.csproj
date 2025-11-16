@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+  <!-- RepoDb for simplified database operations: require a stable >=1.13.0 and <2.0.0 -->
+  <PackageReference Include="Microsoft.Data.SqlClient" Version="5.0.1" />
+  <PackageReference Include="Microsoft.Data.SqlClient.SNI.runtime" Version="5.0.1" />
+  <PackageReference Include="Microsoft.Identity.Client" Version="4.45.0" />
+  <PackageReference Include="RepoDb" Version="[1.13.0,2.0.0)" />
+  <!-- RepoDb SQL Server extensions (provides RepoDb.SqlServer.SqlServerBootstrap) -->
+  <PackageReference Include="RepoDb.SqlServer" Version="[1.13.0,2.0.0)" />
+    <!-- Compatibility for ConfigurationManager -->
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="7.0.0" />
+    <!-- System.Data.SqlClient for SqlConnection used in DbHelper.cs -->
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.3" />
+  </ItemGroup>
+
+  <!-- Rely on SDK implicit compile items; no explicit <Compile> entries to avoid duplicates -->
+</Project>
